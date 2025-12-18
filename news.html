@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 换脸与生图：照片上传的风险与平台责任</title>
+  <style>
+    :root{
+      --red:#e53935; --yellow:#fbc02d; --green:#43a047; --ink:#1f2937; --muted:#6b7280; --bg:#f8fafc; --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef2ff 0%,var(--bg) 30%)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{padding:28px 0}
+    header h1{font-size:clamp(24px,4vw,40px);line-height:1.2;margin:0 0 12px}
+    header p{max-width:900px;color:var(--muted);font-size:16px}
+    .card{background:var(--card);border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.08);padding:20px;margin:16px 0}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:600}
+    h2{font-size:22px;margin:8px 0 12px}
+    h3{font-size:18px;margin:8px 0}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-weight:600}
+    .pill.red{background:rgba(229,57,53,.1);color:var(--red)}
+    .pill.yellow{background:rgba(251,192,45,.15);color:#8d6e00}
+    .pill.green{background:rgba(67,160,71,.12);color:#1b5e20}
+
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    thead th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:6px 10px}
+    tbody tr{background:#f9fafb;border-radius:14px}
+    tbody td{padding:14px 12px;vertical-align:middle}
+    tbody tr td:first-child{border-top-left-radius:14px;border-bottom-left-radius:14px}
+    tbody tr td:last-child{border-top-right-radius:14px;border-bottom-right-radius:14px}
+    .icon{font-size:22px}
+    .risk{font-weight:800}
+    .risk.high{color:var(--red)}
+    .risk.mid{color:#8d6e00}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .g-6{grid-column:span 6}
+    .g-12{grid-column:span 12}
+
+    .step{display:flex;gap:14px}
+    .step .num{min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:#eef2ff;color:#3730a3}
+    .step p{margin:6px 0;color:var(--muted)}
+
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+    @media (max-width:768px){.g-6{grid-column:span 12}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">数据新闻 · 公共服务</span>
+      <h1>AI 换脸 / 生图：照片上传背后的风险、认知与平台责任</h1>
+      <p>当自拍照成为 AI 训练的“燃料”，风险不在技术本身，而在默认授权与信息不透明。本页提供可复用的<strong>安全自查清单</strong>与<strong>平台治理行动方案</strong>。</p>
+    </header>
+
+    <section class="card">
+      <h2>一图速查｜AI 生图照片安全 Checklist</h2>
+      <div class="legend">
+        <span class="pill red">🔴 高风险</span>
+        <span class="pill yellow">🟡 中风险</span>
+        <span class="pill green">🟢 低风险</span>
+      </div>
+      <table aria-label="AI 照片安全自查清单">
+        <thead>
+          <tr>
+            <th>自查环节</th>
+            <th>图标</th>
+            <th>核心问题</th>
+            <th>行动建议</th>
+            <th>风险等级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>上传前</td>
+            <td class="icon">🔍</td>
+            <td>是否明确提示“照片是否用于 AI 训练”？</td>
+            <td><strong>无提示 → 谨慎上传</strong>，避免提交清晰正脸照</td>
+            <td class="risk high">🔴 高风险</td>
+          </tr>
+          <tr>
+            <td>使用中</td>
+            <td class="icon">⚙️</td>
+            <td>能否选择“仅生成，不授权训练”？</td>
+            <td>优先选择<strong>有明确选项</strong>的平台，拒绝默认授权</td>
+            <td class="risk mid">🟡 中风险</td>
+          </tr>
+          <tr>
+            <td>发布后</td>
+            <td class="icon">📤</td>
+            <td>公开发布是否包含可识别信息？</td>
+            <td>人脸 / 门牌 / 证件<strong>必须打码</strong></td>
+            <td class="risk mid">🟡 中风险</td>
+          </tr>
+          <tr>
+            <td>维权时</td>
+            <td class="icon">⚖️</td>
+            <td>是否保留上传与授权凭证？</td>
+            <td>截图保存<strong>上传记录 + 政策条款</strong></td>
+            <td class="risk high">🔴 高风险</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted)">适用于：AI 生图、AI 换脸、写真生成、模板创作等所有“上传即生成”场景。</p>
+    </section>
+
+    <section class="card">
+      <h2>平台治理｜四项可落地的改进建议</h2>
+      <div class="grid">
+        <div class="g-6">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>显性授权（最高优先级）</h3>
+              <p>上传页面设置“训练用途授权”单独弹窗，明确<strong>同意 / 不同意</strong>，禁止默认勾选。</p>
+            </div>
+          </div>
+        </div>
+        <div class="g-6">
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>透明公示（可监督）</h3>
+              <p>每月发布《AI 训练数据来源报告》，说明用户照片使用比例与安全措施。</p>
+            </div>
+          </div>
+        </div>
+        <div class="g-6">
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>便捷撤回（低成本维权）</h3>
+              <p>账号设置新增“一键撤回照片训练授权”，支持历史内容批量处理。</p>
+            </div>
+          </div>
+        </div>
+        <div class="g-6">
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <h3>合规整改（堵漏洞）</h3>
+              <p>修订“默认授权/视为同意”等模糊表述，拆分展示授权与训练授权。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 数据新闻 · 公共服务信息页｜可自由引用，建议保留来源说明。</p>
+    </footer>
+  </div>
+</body>
+</html>
